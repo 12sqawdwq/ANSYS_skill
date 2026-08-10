@@ -1,26 +1,31 @@
 # ANSYS_skill
 
-This repository is evolving from an Ansys workflow skill into a small simulation validation platform.
+**Experiments in checking solver state and result evidence in automated ANSYS Mechanical workflows.**
 
-Its current focus is a real engineering handoff problem:
+This repository grew out of a simple validation problem: in Mechanical, the existence of a result object does not imply that the model has been solved and evaluated correctly. I wanted a more explicit way to record what state a workflow had actually reached.
+
+The current repository is part agent guidance, part failure-case notebook, and part small Python validation prototype. It does not try to prove that a simulation is physically correct. It checks whether the expected delivery files and result evidence exist, then leaves the engineering assumptions and numerical credibility open for review.
 
 ```text
-Discovery / SpaceClaim geometry -> Workbench project -> Mechanical mesh/load/solve/evaluate/save
+Discovery / SpaceClaim geometry
+  → Workbench project
+  → Mechanical setup and mesh
+  → solver input and solution state
+  → evaluated result evidence
+  → benchmark comparison and report
 ```
 
-The core lesson is deliberately strict:
+A geometry file, a result object, or an exported view is not proof of a solved result. The current checks look for the matching Workbench delivery envelope, solver artifacts, an evaluated contour and legend, populated numerical Min/Max values, and a relevant analytical or numerical benchmark.
 
-> The final acceptance criterion is not "the object exists"; it is "Mechanical shows contour, legend, and non-empty Min/Max values."
+> **Working rule:** do not report a workflow as complete merely because the expected objects exist. Report the strongest state that the available solver and post-processing evidence supports.
 
-That distinction turns this repository from a GUI walkthrough into a verification-oriented CAE workflow project.
+## What is in the repository
 
-## Current Scope
-
-This repository now contains two layers:
-
-- `ansys-mechanical-mvp/`: Codex / Claude guidance for the Discovery-to-Mechanical minimum viable path.
-- `cae-validation-platform/`: strict FEM/CFD review and platform refactor guidance.
-- `src/ansys_skill_platform/`: a Python package skeleton for validation, benchmark references, and CLI automation.
+- `ansys-mechanical-mvp/` — agent guidance and checks for the Discovery-to-Mechanical minimum viable path.
+- `cae-validation-platform/` — broader FEM/CFD review notes and experiments with validator/report contracts.
+- `src/ansys_skill_platform/` — a small tested Python package for workflow configuration, delivery checks, benchmark references, and CLI experiments.
+- `benchmarks/` and `examples/` — machine-readable cantilever reference data and a configured workflow example.
+- `tests/` — unit coverage for configuration, pipeline execution, Mechanical delivery checks, and the benchmark model.
 
 ## Skills
 
@@ -51,7 +56,7 @@ Codex users can start from:
 ansys-mechanical-mvp/SKILL.md
 ```
 
-### CAE Validation Platform
+### Broader CAE validation notes
 
 ```text
 cae-validation-platform/
@@ -60,7 +65,7 @@ cae-validation-platform/
 Use this skill when the task is bigger than a single Ansys Mechanical deliverable:
 
 - reviewing a CAE automation repository from a strict FEM/CFD engineering standpoint
-- converting a README/checklist repository into a validation framework
+- testing how a README/checklist repository might become executable validation tooling
 - defining solver-state and result-credibility gates
 - designing benchmark databases, validator contracts, report contracts, and plugin boundaries
 - planning future support for Mechanical, MAPDL, Fluent, Abaqus, CalculiX, PyMAPDL, PyDPF, or LLM-assisted CAE QA
@@ -73,9 +78,9 @@ The skill deliberately separates:
 - postprocessing evidence
 - software architecture
 
-## Platform Skeleton
+## Prototype package
 
-The software layer introduces a small but real architecture:
+The current Python layer is deliberately small:
 
 ```text
 src/ansys_skill_platform/
@@ -90,7 +95,7 @@ benchmarks/
 tests/
 ```
 
-The intent is to grow from checklist-driven review into a reusable validation engine.
+It is an experiment in moving from checklist-driven review toward checks that can be run, tested, and reported consistently.
 
 ### CLI
 
@@ -287,7 +292,7 @@ python -m ansys_skill_platform.cli validate <project.wbpj> --exports <optional-e
 
 ## Roadmap
 
-Near-term platform upgrades:
+Possible next experiments:
 
 - package the validator as a stable CLI
 - add richer Mechanical solver-input parsing
@@ -302,3 +307,7 @@ Longer-term direction:
 - simulation QA dashboards
 - CI checks for benchmark regressions
 - LLM-assisted engineering review agents
+
+## License
+
+[MIT](LICENSE). ANSYS product names and trademarks belong to their respective owners; this repository is an independent open-source validation project.
