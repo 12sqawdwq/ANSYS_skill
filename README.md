@@ -15,7 +15,9 @@ Discovery / SpaceClaim geometry
   → benchmark comparison and report
 ```
 
-A geometry file, a result object, or an exported view is not proof of a solved result. The current checks look for the matching Workbench delivery envelope, solver artifacts, an evaluated contour and legend, populated numerical Min/Max values, and a relevant analytical or numerical benchmark.
+A geometry file, a result object, or an exported view is not proof of a solved result. The CLI checks delivery files and solver input. An engineer must still confirm the evaluated contour, legend and numeric Min/Max values in Mechanical.
+
+The [CAE Harness architecture](docs/architecture.md) describes how the planned platform will verify results, replay evidence and restrict agent requests.
 
 > **Working rule:** do not report a workflow as complete merely because the expected objects exist. Report the strongest state that the available solver and post-processing evidence supports.
 
@@ -99,7 +101,7 @@ It is an experiment in moving from checklist-driven review toward checks that ca
 
 ### CLI
 
-Run a full configured workflow:
+Run the configured checks and generate reports. The example uses a hand-entered displacement and does not launch Mechanical:
 
 ```powershell
 $env:PYTHONPATH = ".\src"
@@ -292,21 +294,9 @@ python -m ansys_skill_platform.cli validate <project.wbpj> --exports <optional-e
 
 ## Roadmap
 
-Possible next experiments:
-
-- package the validator as a stable CLI
-- add richer Mechanical solver-input parsing
-- generate JSON and Markdown engineering reports
-- add benchmark database entries beyond the cantilever case
-- add PyMAPDL / PyDPF result extraction
-- add mesh-convergence and sanity-check workflows
-
-Longer-term direction:
-
-- plugin validators for Mechanical, MAPDL, Fluent, Abaqus, and CalculiX
-- simulation QA dashboards
-- CI checks for benchmark regressions
-- LLM-assisted engineering review agents
+1. [M1: Mechanical](https://github.com/12sqawdwq/ANSYS_skill/milestone/1). Trace a signed cantilever displacement to a licensed solve and replay its numerical checks in CI.
+2. [M2: OpenFOAM](https://github.com/12sqawdwq/ANSYS_skill/milestone/2). Verify conservation, pressure drop and grid sensitivity through the same CLI.
+3. [M3: Agent runs](https://github.com/12sqawdwq/ANSYS_skill/milestone/3). Limit agent inputs and retries, then replay a failure and its correction under the same policy.
 
 ## License
 
